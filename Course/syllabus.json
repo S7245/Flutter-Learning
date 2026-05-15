@@ -1,0 +1,1110 @@
+{
+  "course": {
+    "title": "Flutter 50 天高级学习计划",
+    "language": "Dart",
+    "framework": "Flutter",
+    "project": "FlutterOps Studio",
+    "projectDescription": "开发者跨平台 Flutter 工作台，覆盖状态管理、网络、路由、Supabase、热更新与代码沙盒",
+    "startDate": "2026-05-16",
+    "timezone": "Asia/Shanghai",
+    "requiredSections": [
+      "主题",
+      "学习重点",
+      "项目实践",
+      "核心理解",
+      "参考源"
+    ],
+    "notionPage": "https://www.notion.so/Flutter-Plan-361bfc73ea1480429704ce3774e0772b?source=copy_link",
+    "notionProgressDatabase": "https://www.notion.so/9e6b6e817cb24afd915e43542af71cf4",
+    "notionDataSource": "collection://ef796ea8-19b6-4ff9-99c2-f416f83ee988",
+    "notionView": "view://361bfc73-ea14-8151-aec5-000cd17abf5b",
+    "githubRepo": "/Users/liushan/Documents/Codex/Flutter-Learning",
+    "dailyPushTime": "12:00",
+    "automationTimezone": "Asia/Shanghai",
+    "requiredStack": {
+      "stateManagement": "Riverpod Generator",
+      "networking": "Dio + Retrofit",
+      "codePush": "Shorebird",
+      "routing": "GoRouter",
+      "backend": "Supabase",
+      "codeSandbox": "CodeSandbox"
+    },
+    "dailyNotionSections": [
+      "主题",
+      "学习重点",
+      "项目实践",
+      "核心理解",
+      "参考源",
+      "今日目标",
+      "知识展开",
+      "代码示例",
+      "项目任务拆解",
+      "常见误区",
+      "自测问题",
+      "验收标准",
+      "明日衔接",
+      "GitHub Commit"
+    ],
+    "githubCommitBlockFormat": [
+      "- 仓库：/Users/liushan/Documents/Codex/Flutter-Learning",
+      "- 代码目录：`Days/DayNN/`",
+      "- Commit：`{shortSha}`",
+      "- Commit 链接：{commitUrl}",
+      "- Push 状态：成功 / 失败原因"
+    ],
+    "automationRules": [
+      "每天按 Asia/Shanghai 12:00 运行。",
+      "dayNumber = 当前日期 - startDate + 1。",
+      "dayNumber 不在 1..50 时停止。",
+      "每次必须先读取 Course/syllabus.json。",
+      "当天缺少 topic、focus、practice、understanding 或 reference 时停止并报告错误。",
+      "不允许凭记忆或摘要大纲生成课程。",
+      "GitHub 代码和 Notion 内容必须围绕当天 syllabus 字段生成。",
+      "每天创建 Days/DayNN/，不覆盖旧文件。",
+      "提交信息格式：Day NN: add {topic} learning code。",
+      "push 成功后获取 commit SHA，并同步回 Notion 当天页面底部。",
+      "push 失败时 Notion 仍写入课程，并记录失败原因。"
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "node": "节点 1",
+      "date": "2026-05-16",
+      "difficulty": "入门",
+      "topic": "Dart 与 Flutter 工程心智模型",
+      "focus": "理解 Dart 作为语言层、Flutter 作为渲染与应用框架的分工；认识 Flutter 工程目录、pubspec.yaml、入口函数、热重载与跨平台构建链。",
+      "practice": "创建 FlutterOps Studio 项目蓝图：定义产品模块、目录边界、课程仓库结构、Day01 最小 Dart/Flutter 入口示例。",
+      "understanding": "Flutter 不是控件库，而是由 Dart 驱动的声明式 UI、渲染管线和平台适配体系。",
+      "reference": [
+        "https://docs.flutter.dev/",
+        "https://docs.flutter.dev/resources/architectural-overview",
+        "https://dart.dev/docs"
+      ],
+      "stackFocus": [
+        "Dart",
+        "Flutter"
+      ],
+      "codeSlug": "dart_flutter_mindset"
+    },
+    {
+      "day": 2,
+      "node": "节点 1",
+      "date": "2026-05-17",
+      "difficulty": "入门",
+      "topic": "Dart 类型系统与领域建模",
+      "focus": "Null Safety、final/const、类、枚举、不可变数据、集合、扩展方法；用类型表达业务约束。",
+      "practice": "为 FlutterOps Studio 建立核心领域模型：ApiRequest、UserSession、RemoteConfig、DeploymentStatus、SandboxSnippet。",
+      "understanding": "高级 Flutter 工程首先是类型设计，UI 只是领域状态的可视化结果。",
+      "reference": [
+        "https://dart.dev/language",
+        "https://dart.dev/null-safety",
+        "https://dart.dev/language/extension-methods"
+      ],
+      "stackFocus": [
+        "Dart",
+        "Architecture"
+      ],
+      "codeSlug": "dart_domain_modeling"
+    },
+    {
+      "day": 3,
+      "node": "节点 1",
+      "date": "2026-05-18",
+      "difficulty": "入门",
+      "topic": "Dart 异步、Future、Stream 与错误边界",
+      "focus": "Event Loop、Future、async/await、Stream、异常捕获、Result/Error 模型雏形。",
+      "practice": "模拟 API 请求面板的数据加载、部署状态轮询、远程配置流式更新，为后续 Dio/Supabase/Realtime 预留接口。",
+      "understanding": "异步不是等待网络返回，而是移动端状态一致性、取消、失败恢复和 UI 响应性的基础。",
+      "reference": [
+        "https://dart.dev/libraries/async/async-await",
+        "https://dart.dev/libraries/async/using-streams",
+        "https://dart.dev/language/error-handling"
+      ],
+      "stackFocus": [
+        "Dart",
+        "Flutter"
+      ],
+      "codeSlug": "dart_async_stream_errors"
+    },
+    {
+      "day": 4,
+      "node": "节点 1",
+      "date": "2026-05-19",
+      "difficulty": "进阶",
+      "topic": "Widget / Element / RenderObject 基础模型",
+      "focus": "Widget 配置、Element 实例、RenderObject 布局绘制；理解 rebuild 与 repaint 的差异。",
+      "practice": "构建 FlutterOps Studio 静态首页：侧边导航占位、状态总览区、API 请求卡片、部署状态卡片。",
+      "understanding": "Widget 是不可变描述，Element 负责挂载与复用，RenderObject 才真正参与布局与绘制。",
+      "reference": [
+        "https://docs.flutter.dev/resources/inside-flutter",
+        "https://api.flutter.dev/flutter/widgets/Widget-class.html",
+        "https://api.flutter.dev/flutter/widgets/Element-class.html",
+        "https://api.flutter.dev/flutter/rendering/RenderObject-class.html"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "Widget"
+      ],
+      "codeSlug": "widget_element_renderobject"
+    },
+    {
+      "day": 5,
+      "node": "节点 1",
+      "date": "2026-05-20",
+      "difficulty": "进阶",
+      "topic": "StatelessWidget / StatefulWidget 与生命周期",
+      "focus": "StatelessWidget 的纯展示职责；StatefulWidget、State、initState、setState、dispose；状态局部化原则。",
+      "practice": "给 API 请求卡片加入本地交互：选择环境、切换请求方法、模拟发送状态、展示本地 loading/error/success。",
+      "understanding": "setState 适合局部短生命周期状态，但跨页面、跨模块状态必须尽早隔离边界。",
+      "reference": [
+        "https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html",
+        "https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html",
+        "https://api.flutter.dev/flutter/widgets/State-class.html"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "Widget"
+      ],
+      "codeSlug": "stateless_stateful_lifecycle"
+    },
+    {
+      "day": 6,
+      "node": "节点 1",
+      "date": "2026-05-21",
+      "difficulty": "进阶",
+      "topic": "Flutter 布局约束模型",
+      "focus": "Constraints go down, sizes go up, parent sets position；Row、Column、Expanded、Flexible、Stack、ListView、溢出处理。",
+      "practice": "完成工作台响应式布局：桌面端双栏/三栏，移动端纵向布局；构建 API 列表、会话摘要、配置区域。",
+      "understanding": "Flutter 布局问题大多不是组件不听话，而是父子约束协议没有被正确理解。",
+      "reference": [
+        "https://docs.flutter.dev/ui/layout/constraints",
+        "https://docs.flutter.dev/ui/layout",
+        "https://api.flutter.dev/flutter/widgets/Expanded-class.html"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "Layout"
+      ],
+      "codeSlug": "layout_constraints"
+    },
+    {
+      "day": 7,
+      "node": "节点 1",
+      "date": "2026-05-22",
+      "difficulty": "进阶",
+      "topic": "MaterialApp / Scaffold / Theme 工程化使用",
+      "focus": "MaterialApp、Scaffold、AppBar、NavigationRail、ThemeData、颜色与文本主题；设计系统雏形。",
+      "practice": "建立 FlutterOps Studio 的基础视觉系统：深浅主题、状态色、卡片密度、命名化 spacing 与 typography 常量。",
+      "understanding": "Theme 是跨模块 UI 契约，不只是换颜色；越早建立约束，后续组件越稳定。",
+      "reference": [
+        "https://api.flutter.dev/flutter/material/MaterialApp-class.html",
+        "https://api.flutter.dev/flutter/material/Scaffold-class.html",
+        "https://api.flutter.dev/flutter/material/ThemeData-class.html"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "Theme"
+      ],
+      "codeSlug": "material_theme_system"
+    },
+    {
+      "day": 8,
+      "node": "节点 1",
+      "date": "2026-05-23",
+      "difficulty": "进阶",
+      "topic": "基础项目结构与架构边界预留",
+      "focus": "feature-first 与 layer-first 的取舍；core、features、shared、data、domain、presentation 边界。",
+      "practice": "设计并实现静态目录骨架：API Console、Session Center、Remote Config、Deployments、Sandbox、Settings 六个功能区占位。",
+      "understanding": "课程前 10 天不急着引入 Riverpod/GoRouter/Dio，但必须提前让代码有可演进的落点。",
+      "reference": [
+        "https://docs.flutter.dev/app-architecture",
+        "https://docs.flutter.dev/resources/architectural-overview",
+        "https://docs.flutter.dev/"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "Architecture"
+      ],
+      "codeSlug": "project_structure_boundaries"
+    },
+    {
+      "day": 9,
+      "node": "节点 1",
+      "date": "2026-05-24",
+      "difficulty": "进阶",
+      "topic": "DevTools、调试、Preview 与 CodeSandbox 初步运行方式",
+      "focus": "Flutter DevTools、Widget Inspector、Performance Overlay、日志策略；理解在线运行环境与本地工程差异。",
+      "practice": "为 FlutterOps Studio 添加 debug 面板：构建模式标记、假数据开关、日志输出；整理 CodeSandbox/Devbox 运行说明占位。",
+      "understanding": "工程化学习不是只会写 UI，还要能观察、定位、复现和解释运行时行为。",
+      "reference": [
+        "https://docs.flutter.dev/tools/devtools/overview",
+        "https://docs.flutter.dev/testing/debugging",
+        "https://codesandbox.io/support"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "DevTools",
+        "CodeSandbox"
+      ],
+      "codeSlug": "devtools_codesandbox_preview"
+    },
+    {
+      "day": 10,
+      "node": "节点 1",
+      "date": "2026-05-25",
+      "difficulty": "进阶",
+      "topic": "节点 1 综合验收：FlutterOps Studio 静态骨架",
+      "focus": "复盘 Dart、Widget 树、生命周期、布局约束、主题、目录结构、调试方法；形成第一个可运行基线。",
+      "practice": "交付 FlutterOps Studio v0.1：静态跨平台工作台首页、模块导航占位、假数据模型、主题系统、README 与验收清单。",
+      "understanding": "第一个节点的目标不是功能完整，而是建立正确心智模型和可持续演进的工程地基。",
+      "reference": [
+        "https://docs.flutter.dev/",
+        "https://dart.dev/docs",
+        "https://docs.flutter.dev/ui/layout/constraints",
+        "https://docs.flutter.dev/tools/devtools/overview"
+      ],
+      "stackFocus": [
+        "Dart",
+        "Flutter",
+        "Widget",
+        "Layout",
+        "Theme",
+        "DevTools"
+      ],
+      "codeSlug": "node1_static_skeleton_review"
+    },
+    {
+      "day": 11,
+      "node": "节点 2",
+      "date": "2026-05-26",
+      "difficulty": "进阶",
+      "topic": "Riverpod Generator 入门与状态边界",
+      "focus": "理解 Riverpod 与 setState 的分工；掌握 riverpod_annotation、@riverpod、part、build_runner 生成流程。",
+      "practice": "为 FlutterOps Studio 创建状态层骨架：环境选择、当前用户会话、工作台模块状态 Provider。",
+      "understanding": "Riverpod 不是全局变量容器，而是可组合、可测试、可追踪依赖关系的状态图。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts/about_code_generation",
+        "https://pub.dev/packages/riverpod_annotation"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Flutter",
+        "Dart"
+      ],
+      "codeSlug": "riverpod_generator_boundaries"
+    },
+    {
+      "day": 12,
+      "node": "节点 2",
+      "date": "2026-05-27",
+      "difficulty": "进阶",
+      "topic": "Provider 建模与依赖组合",
+      "focus": "掌握 Provider、Notifier、AsyncNotifier 的职责差异；理解 ref.watch/read/listen 的使用边界。",
+      "practice": "将 API 请求列表、部署状态、远程配置摘要拆成独立 Provider，并组合成 Dashboard 状态。",
+      "understanding": "好的状态管理首先是边界管理：谁拥有状态、谁派生状态、谁触发副作用。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts/providers",
+        "https://riverpod.dev/docs/concepts/about_code_generation"
+      ],
+      "stackFocus": [
+        "Riverpod Generator"
+      ],
+      "codeSlug": "provider_composition"
+    },
+    {
+      "day": 13,
+      "node": "节点 2",
+      "date": "2026-05-28",
+      "difficulty": "进阶",
+      "topic": "不可变状态与业务状态机",
+      "focus": "用 sealed-like 建模、枚举、不可变对象表达 loading、empty、ready、failure；减少布尔状态组合爆炸。",
+      "practice": "为 API Console 建立请求执行状态机：idle、editing、sending、success、failed。",
+      "understanding": "高级 UI 状态不是多个 bool，而是业务流程在界面上的精确投影。",
+      "reference": [
+        "https://dart.dev/language/class-modifiers",
+        "https://dart.dev/language/enums",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Dart"
+      ],
+      "codeSlug": "immutable_state_machine"
+    },
+    {
+      "day": 14,
+      "node": "节点 2",
+      "date": "2026-05-29",
+      "difficulty": "进阶",
+      "topic": "表单状态、校验与输入模型",
+      "focus": "理解 TextEditingController 与领域状态的边界；表单校验、输入规范化、错误提示策略。",
+      "practice": "构建 API 请求编辑器：URL、method、headers、body、environment 表单，并用 Riverpod 管理草稿状态。",
+      "understanding": "表单不是一堆输入框，而是用户意图到合法请求对象的转换管线。",
+      "reference": [
+        "https://docs.flutter.dev/cookbook/forms/validation",
+        "https://api.flutter.dev/flutter/widgets/TextEditingController-class.html",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Flutter"
+      ],
+      "codeSlug": "form_state_validation"
+    },
+    {
+      "day": 15,
+      "node": "节点 2",
+      "date": "2026-05-30",
+      "difficulty": "进阶",
+      "topic": "AsyncValue 与异步 UI",
+      "focus": "掌握 AsyncValue 的 loading/data/error 分支；重试、刷新、错误展示与假数据服务。",
+      "practice": "模拟加载远程配置、部署列表和用户会话；为 Dashboard 添加统一异步状态展示。",
+      "understanding": "异步状态必须显式建模，否则 loading、错误、重试会散落在 UI 各处。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts2/asyncvalue",
+        "https://api.flutter.dev/"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Flutter"
+      ],
+      "codeSlug": "asyncvalue_async_ui"
+    },
+    {
+      "day": 16,
+      "node": "节点 2",
+      "date": "2026-05-31",
+      "difficulty": "进阶",
+      "topic": "派生状态、筛选与缓存失效",
+      "focus": "使用 Provider 派生筛选结果、统计指标、选中项；理解 invalidate、refresh 与缓存生命周期。",
+      "practice": "给 API 请求列表加入环境筛选、状态筛选、最近请求统计和选中详情面板。",
+      "understanding": "派生状态应从源状态计算，而不是复制存储；复制越多，一致性成本越高。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts2/refs",
+        "https://riverpod.dev/docs/concepts2/auto_dispose"
+      ],
+      "stackFocus": [
+        "Riverpod Generator"
+      ],
+      "codeSlug": "derived_state_cache_invalidation"
+    },
+    {
+      "day": 17,
+      "node": "节点 2",
+      "date": "2026-06-01",
+      "difficulty": "进阶",
+      "topic": "副作用、监听与生命周期控制",
+      "focus": "使用 ref.listen 处理通知、日志、导航触发；理解 Provider dispose、autoDispose 与资源释放。",
+      "practice": "为请求发送成功/失败添加事件日志；为远程配置编辑添加自动保存模拟与取消机制。",
+      "understanding": "副作用应该被隔离在明确边界内，UI 负责表达，状态层负责协调变化。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts2/refs",
+        "https://riverpod.dev/docs/concepts2/auto_dispose"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Architecture"
+      ],
+      "codeSlug": "side_effects_lifecycle"
+    },
+    {
+      "day": 18,
+      "node": "节点 2",
+      "date": "2026-06-02",
+      "difficulty": "进阶",
+      "topic": "GoRouter 初步：声明式路由骨架",
+      "focus": "理解 path、route name、嵌套路由、路由表集中配置；为后续鉴权守卫预留接口。",
+      "practice": "为 FlutterOps Studio 建立基础路由：Dashboard、API Console、Sessions、Config、Deployments、Sandbox、Settings。",
+      "understanding": "路由是应用信息架构，不只是页面跳转；它决定模块如何被组织和恢复。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://docs.flutter.dev/ui/navigation",
+        "https://docs.flutter.dev/cookbook/navigation"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Flutter"
+      ],
+      "codeSlug": "gorouter_basic_routes"
+    },
+    {
+      "day": 19,
+      "node": "节点 2",
+      "date": "2026-06-03",
+      "difficulty": "高级",
+      "topic": "路由参数、查询参数与模块入口",
+      "focus": "掌握路径参数、query 参数、详情页入口、深链接设计初步；与 Riverpod 选中状态协作。",
+      "practice": "实现 API 请求详情页、部署详情页、Sandbox 示例详情页，并支持从列表跳转。",
+      "understanding": "URL/Route 应能表达用户现在在哪里、看什么、为什么进入这里。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://docs.flutter.dev/ui/navigation",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Riverpod Generator"
+      ],
+      "codeSlug": "route_params_module_entry"
+    },
+    {
+      "day": 20,
+      "node": "节点 2",
+      "date": "2026-06-04",
+      "difficulty": "高级",
+      "topic": "节点 2 综合验收：状态驱动工作台",
+      "focus": "复盘 Riverpod Generator、状态建模、表单、异步状态、派生状态与 GoRouter 初步路由。",
+      "practice": "交付 FlutterOps Studio v0.2：可导航、多模块、表单可编辑、状态集中管理、假数据驱动的工作台。",
+      "understanding": "第二节点的成果是从静态界面进化为状态驱动应用，为网络层和真实后端接入打地基。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://riverpod.dev/docs/concepts/about_code_generation",
+        "https://pub.dev/packages/go_router",
+        "https://docs.flutter.dev/"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "GoRouter",
+        "Flutter"
+      ],
+      "codeSlug": "node2_state_driven_workbench"
+    },
+    {
+      "day": 21,
+      "node": "节点 3",
+      "date": "2026-06-05",
+      "difficulty": "高级",
+      "topic": "Dio 网络客户端与请求生命周期",
+      "focus": "掌握 Dio 基础配置、BaseOptions、Interceptor、超时、日志、Header 注入；区分 transport error 与业务 error。",
+      "practice": "为 FlutterOps Studio 创建 ApiClient：环境切换、请求日志、模拟 token 注入、统一超时策略。",
+      "understanding": "网络层不是发请求的工具函数，而是应用和外部系统之间的稳定契约边界。",
+      "reference": [
+        "https://pub.dev/packages/dio",
+        "https://docs.flutter.dev/cookbook/networking/fetch-data",
+        "https://dart.dev/docs"
+      ],
+      "stackFocus": [
+        "Dio",
+        "Flutter"
+      ],
+      "codeSlug": "dio_client_lifecycle"
+    },
+    {
+      "day": 22,
+      "node": "节点 3",
+      "date": "2026-06-06",
+      "difficulty": "高级",
+      "topic": "Retrofit 接口声明与 DTO 建模",
+      "focus": "使用 retrofit、json_serializable、part、build_runner；定义 request/response DTO 与 API interface。",
+      "practice": "将 API Console 的请求历史、部署列表、远程配置接口改造成 Retrofit 声明式接口。",
+      "understanding": "Retrofit 的价值在于让 HTTP 契约显式化，减少字符串散落和返回结构不确定。",
+      "reference": [
+        "https://pub.dev/packages/retrofit",
+        "https://pub.dev/packages/json_serializable",
+        "https://pub.dev/packages/dio"
+      ],
+      "stackFocus": [
+        "Retrofit",
+        "Dio",
+        "Dart"
+      ],
+      "codeSlug": "retrofit_dto_contract"
+    },
+    {
+      "day": 23,
+      "node": "节点 3",
+      "date": "2026-06-07",
+      "difficulty": "高级",
+      "topic": "JSON 序列化、类型安全与兼容性",
+      "focus": "掌握 fromJson/toJson、字段映射、可空字段、默认值、版本兼容；处理后端返回不完整数据。",
+      "practice": "为 ApiRequestDto、DeploymentDto、RemoteConfigDto 建立序列化模型和转换层。",
+      "understanding": "DTO 是外部数据形状，Domain Model 是应用内部语言；二者不应混为一谈。",
+      "reference": [
+        "https://docs.flutter.dev/data-and-backend/serialization/json",
+        "https://pub.dev/packages/json_serializable",
+        "https://dart.dev/docs"
+      ],
+      "stackFocus": [
+        "Retrofit",
+        "Dart"
+      ],
+      "codeSlug": "json_serialization_compatibility"
+    },
+    {
+      "day": 24,
+      "node": "节点 3",
+      "date": "2026-06-08",
+      "difficulty": "高级",
+      "topic": "统一错误模型与 Result 边界",
+      "focus": "设计 AppError、NetworkError、AuthError、ValidationError；处理 DioException、HTTP status、解析失败。",
+      "practice": "构建 Day24Result<T> 与错误映射器，将 API Console 的失败状态接入 Riverpod AsyncValue。",
+      "understanding": "高级工程里错误不是字符串提示，而是可分类、可恢复、可观测的业务对象。",
+      "reference": [
+        "https://pub.dev/packages/dio",
+        "https://dart.dev/language/error-handling",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Dio",
+        "Retrofit",
+        "Architecture"
+      ],
+      "codeSlug": "app_error_result_boundary"
+    },
+    {
+      "day": 25,
+      "node": "节点 3",
+      "date": "2026-06-09",
+      "difficulty": "高级",
+      "topic": "Repository 模式与数据源隔离",
+      "focus": "区分 RemoteDataSource、Local/FakeDataSource、Repository、UseCase；理解测试替换与依赖注入。",
+      "practice": "为请求历史、部署状态、远程配置建立 Repository，并保留 fake 实现用于本地演示。",
+      "understanding": "Repository 的核心不是多包一层，而是隐藏外部系统变化，让应用层保持稳定。",
+      "reference": [
+        "https://docs.flutter.dev/app-architecture",
+        "https://riverpod.dev/",
+        "https://pub.dev/packages/dio"
+      ],
+      "stackFocus": [
+        "Dio",
+        "Retrofit",
+        "Architecture"
+      ],
+      "codeSlug": "repository_datasource_isolation"
+    },
+    {
+      "day": 26,
+      "node": "节点 3",
+      "date": "2026-06-10",
+      "difficulty": "高级",
+      "topic": "Supabase Flutter 初始化与环境变量",
+      "focus": "掌握 Supabase client 初始化、URL/key 配置、.env、密钥不入库、平台初始化时机。",
+      "practice": "为 FlutterOps Studio 添加 Supabase 初始化说明与配置边界，创建 Auth、Database、Storage、Realtime 服务占位。",
+      "understanding": "BaaS 接入的第一原则是边界清楚：环境配置、客户端生命周期和密钥安全先于功能开发。",
+      "reference": [
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://supabase.com/docs/reference/dart/initializing",
+        "https://docs.flutter.dev/deployment/flavors"
+      ],
+      "stackFocus": [
+        "Supabase",
+        "Flutter"
+      ],
+      "codeSlug": "supabase_init_env"
+    },
+    {
+      "day": 27,
+      "node": "节点 3",
+      "date": "2026-06-11",
+      "difficulty": "高级",
+      "topic": "Supabase Auth 与会话状态",
+      "focus": "理解邮箱登录、会话恢复、auth state changes、退出登录；用 Riverpod 建模当前用户。",
+      "practice": "实现 Session Center：登录/退出表单、当前用户信息、会话恢复状态和鉴权 Provider。",
+      "understanding": "鉴权不是一个登录按钮，而是贯穿路由、网络 Header、数据权限和 UI 状态的系统能力。",
+      "reference": [
+        "https://supabase.com/docs/guides/auth",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Supabase",
+        "Riverpod Generator"
+      ],
+      "codeSlug": "supabase_auth_session"
+    },
+    {
+      "day": 28,
+      "node": "节点 3",
+      "date": "2026-06-12",
+      "difficulty": "高级",
+      "topic": "Supabase Database 与数据流",
+      "focus": "掌握表设计、Row DTO、CRUD、RLS 概念；将数据库访问封装进 DataSource/Repository。",
+      "practice": "将远程配置列表与 API 请求集合接入 Supabase 表结构示例，保留本地 fallback。",
+      "understanding": "数据库表不是 UI 列表的镜像，而是权限、查询模式和业务生命周期共同塑造的模型。",
+      "reference": [
+        "https://supabase.com/docs/guides/database",
+        "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter"
+      ],
+      "stackFocus": [
+        "Supabase"
+      ],
+      "codeSlug": "supabase_database_dataflow"
+    },
+    {
+      "day": 29,
+      "node": "节点 3",
+      "date": "2026-06-13",
+      "difficulty": "高级",
+      "topic": "Riverpod + 网络层集成实践",
+      "focus": "将 Dio/Retrofit/Supabase Repository 注入 Provider；处理刷新、重试、缓存失效与乐观更新边界。",
+      "practice": "让 Dashboard 同时读取请求历史、部署状态、远程配置和用户会话，形成真实数据流架构。",
+      "understanding": "状态管理和网络层的交汇点最容易失控，必须让依赖方向、错误边界和刷新策略可见。",
+      "reference": [
+        "https://riverpod.dev/",
+        "https://pub.dev/packages/dio",
+        "https://pub.dev/packages/retrofit",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter"
+      ],
+      "stackFocus": [
+        "Riverpod Generator",
+        "Dio",
+        "Retrofit",
+        "Supabase"
+      ],
+      "codeSlug": "riverpod_network_integration"
+    },
+    {
+      "day": 30,
+      "node": "节点 3",
+      "date": "2026-06-14",
+      "difficulty": "高级",
+      "topic": "节点 3 综合验收：真实后端雏形",
+      "focus": "复盘 Dio、Retrofit、DTO、错误模型、Repository、Supabase Auth/Database 与 Riverpod 集成。",
+      "practice": "交付 FlutterOps Studio v0.3：可登录、可读取远程配置/请求历史、具备统一网络与错误处理边界。",
+      "understanding": "第三节点标志项目从本地状态应用进入外部系统协作应用，后续才能做深路由、实时与发布。",
+      "reference": [
+        "https://pub.dev/packages/dio",
+        "https://pub.dev/packages/retrofit",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Dio",
+        "Retrofit",
+        "Supabase",
+        "Riverpod Generator"
+      ],
+      "codeSlug": "node3_backend_foundation_review"
+    },
+    {
+      "day": 31,
+      "node": "节点 4",
+      "date": "2026-06-15",
+      "difficulty": "高级",
+      "topic": "GoRouter 深度路由架构",
+      "focus": "掌握 ShellRoute、嵌套路由、命名路由、重定向触发、路由刷新监听；拆分集中 route config。",
+      "practice": "重构 FlutterOps Studio 路由：主工作台 Shell、模块子路由、详情页、设置页与错误页统一管理。",
+      "understanding": "路由架构决定应用如何被恢复、分享、保护和扩展，不能只服务当前按钮跳转。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://docs.flutter.dev/ui/navigation",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Architecture"
+      ],
+      "codeSlug": "gorouter_deep_architecture"
+    },
+    {
+      "day": 32,
+      "node": "节点 4",
+      "date": "2026-06-16",
+      "difficulty": "高级",
+      "topic": "鉴权守卫与路由状态协作",
+      "focus": "使用 GoRouter redirect 结合 Riverpod session 状态；处理未登录、登录中、已登录、权限不足。",
+      "practice": "为 Dashboard、Deployments、Remote Config 添加登录守卫；允许 Sandbox 和帮助页匿名访问。",
+      "understanding": "鉴权守卫本质是路由状态和身份状态的同步协议，边界模糊会造成循环跳转。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://supabase.com/docs/guides/auth",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Riverpod Generator",
+        "Supabase"
+      ],
+      "codeSlug": "auth_guard_route_state"
+    },
+    {
+      "day": 33,
+      "node": "节点 4",
+      "date": "2026-06-17",
+      "difficulty": "高级",
+      "topic": "Deep Link、错误页与导航可观测性",
+      "focus": "理解路径设计、404、参数校验失败、导航日志、返回栈策略；为 Web/桌面/移动统一入口。",
+      "practice": "支持 /api/:id、/deployments/:id、/sandbox/:id 深链；添加 Not Found 和 Route Error 页面。",
+      "understanding": "一个高级 Flutter 应用的 URL 应该能表达产品结构，而不只是内部页面编号。",
+      "reference": [
+        "https://docs.flutter.dev/ui/navigation/deep-linking",
+        "https://pub.dev/packages/go_router",
+        "https://docs.flutter.dev/ui/navigation"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Flutter"
+      ],
+      "codeSlug": "deep_link_error_observability"
+    },
+    {
+      "day": 34,
+      "node": "节点 4",
+      "date": "2026-06-18",
+      "difficulty": "高级",
+      "topic": "Supabase Realtime 数据订阅",
+      "focus": "掌握 Realtime channel、postgres changes、订阅生命周期、取消订阅、重连策略。",
+      "practice": "为 Deployment Status 加入实时更新：发布状态、patch 状态、失败原因实时刷新。",
+      "understanding": "Realtime 不是简单自动刷新，而是长连接资源、生命周期和一致性策略的组合。",
+      "reference": [
+        "https://supabase.com/docs/guides/realtime",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Supabase",
+        "Flutter"
+      ],
+      "codeSlug": "supabase_realtime_subscription"
+    },
+    {
+      "day": 35,
+      "node": "节点 4",
+      "date": "2026-06-19",
+      "difficulty": "高级",
+      "topic": "Supabase Storage 与文件边界",
+      "focus": "理解 bucket、上传、下载、public/private、签名 URL、权限策略；封装 Storage service。",
+      "practice": "为 FlutterOps Studio 添加配置附件/日志文件上传示例，并在详情页展示文件元数据。",
+      "understanding": "文件服务和数据库服务应分层建模，文件 URL、权限和生命周期不能散落在 UI 中。",
+      "reference": [
+        "https://supabase.com/docs/guides/storage",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://supabase.com/docs/guides/storage/security/access-control"
+      ],
+      "stackFocus": [
+        "Supabase"
+      ],
+      "codeSlug": "supabase_storage_boundary"
+    },
+    {
+      "day": 36,
+      "node": "节点 4",
+      "date": "2026-06-20",
+      "difficulty": "高级",
+      "topic": "Shorebird 热更新入门与发布流程",
+      "focus": "理解 Shorebird 初始化、release、patch、平台支持、热更新适用边界；区分 Flutter 代码与原生变更。",
+      "practice": "为 Deployments 模块加入 Shorebird 发布流程说明、版本记录模型和 patch 状态 UI。",
+      "understanding": "热更新是发布治理能力，不是绕过发布流程；它必须服务于风险控制和版本可追踪。",
+      "reference": [
+        "https://docs.shorebird.dev/",
+        "https://docs.shorebird.dev/code-push/",
+        "https://docs.shorebird.dev/shorebird-cli/"
+      ],
+      "stackFocus": [
+        "Shorebird",
+        "Flutter"
+      ],
+      "codeSlug": "shorebird_release_flow"
+    },
+    {
+      "day": 37,
+      "node": "节点 4",
+      "date": "2026-06-21",
+      "difficulty": "架构级",
+      "topic": "热更新策略、版本矩阵与回滚设计",
+      "focus": "掌握渠道、版本号、patch 记录、灰度、回滚、失败监控；明确哪些变更不能 patch。",
+      "practice": "设计 PatchPlan、ReleaseChannel、DeploymentRecord，在工作台展示版本矩阵。",
+      "understanding": "生产级热更新的核心问题是谁在什么版本上运行什么代码，而不是命令是否执行成功。",
+      "reference": [
+        "https://docs.shorebird.dev/",
+        "https://docs.shorebird.dev/code-push/patches/",
+        "https://docs.shorebird.dev/code-push/releases/"
+      ],
+      "stackFocus": [
+        "Shorebird",
+        "Architecture"
+      ],
+      "codeSlug": "patch_strategy_version_matrix"
+    },
+    {
+      "day": 38,
+      "node": "节点 4",
+      "date": "2026-06-22",
+      "difficulty": "高级",
+      "topic": "CodeSandbox / Devbox 示例环境",
+      "focus": "理解在线运行环境、依赖安装、示例最小化、环境变量占位、与本地 Flutter 工程差异。",
+      "practice": "为 Sandbox 模块生成可复制示例：Riverpod 状态片段、Dio 请求片段、GoRouter 路由片段及运行说明。",
+      "understanding": "代码沙盒的价值是降低学习和复现成本，但必须控制依赖规模和密钥边界。",
+      "reference": [
+        "https://codesandbox.io/support",
+        "https://docs.flutter.dev/platform-integration/web/building",
+        "https://docs.flutter.dev/"
+      ],
+      "stackFocus": [
+        "CodeSandbox",
+        "Flutter"
+      ],
+      "codeSlug": "codesandbox_devbox_examples"
+    },
+    {
+      "day": 39,
+      "node": "节点 4",
+      "date": "2026-06-23",
+      "difficulty": "架构级",
+      "topic": "跨模块工作流编排",
+      "focus": "将路由、Auth、Realtime、Storage、Shorebird 状态串联；处理通知、日志、失败恢复。",
+      "practice": "实现一次完整流程：登录后查看部署、订阅实时状态、上传日志、查看 patch 计划、打开代码示例。",
+      "understanding": "高级应用开发难点在单点技术之间的协作，真正的架构质量体现在跨模块流程里。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://docs.shorebird.dev/",
+        "https://codesandbox.io/support"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Supabase",
+        "Shorebird",
+        "CodeSandbox"
+      ],
+      "codeSlug": "cross_module_workflow"
+    },
+    {
+      "day": 40,
+      "node": "节点 4",
+      "date": "2026-06-24",
+      "difficulty": "架构级",
+      "topic": "节点 4 综合验收：实时发布工作台",
+      "focus": "复盘深度路由、鉴权守卫、Realtime、Storage、Shorebird、CodeSandbox 与跨模块协作。",
+      "practice": "交付 FlutterOps Studio v0.4：具备深链、守卫、实时部署状态、附件上传、热更新策略和示例沙盒。",
+      "understanding": "第四节点让项目从可连接后端升级为具备生产发布与实时协作能力的开发者工作台。",
+      "reference": [
+        "https://pub.dev/packages/go_router",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://docs.shorebird.dev/",
+        "https://codesandbox.io/support"
+      ],
+      "stackFocus": [
+        "GoRouter",
+        "Supabase",
+        "Shorebird",
+        "CodeSandbox"
+      ],
+      "codeSlug": "node4_realtime_release_workbench"
+    },
+    {
+      "day": 41,
+      "node": "节点 5",
+      "date": "2026-06-25",
+      "difficulty": "架构级",
+      "topic": "模块化架构与依赖方向",
+      "focus": "梳理 core、shared、features、data、domain、presentation 的职责；建立依赖只能向内或向稳定层流动的规则。",
+      "practice": "重构 FlutterOps Studio 目录：API Console、Session Center、Remote Config、Deployments、Sandbox 独立成 feature 模块。",
+      "understanding": "架构不是文件夹命名，而是让变化发生在可控范围内。",
+      "reference": [
+        "https://docs.flutter.dev/app-architecture",
+        "https://docs.flutter.dev/resources/architectural-overview",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Architecture",
+        "Flutter"
+      ],
+      "codeSlug": "modular_architecture_dependencies"
+    },
+    {
+      "day": 42,
+      "node": "节点 5",
+      "date": "2026-06-26",
+      "difficulty": "架构级",
+      "topic": "Application 层与 UseCase 编排",
+      "focus": "区分 UI 状态、业务动作、数据源访问；用 UseCase/Service 编排跨模块流程。",
+      "practice": "抽取发送 API 请求、创建远程配置、生成 Patch 计划、上传部署日志等应用服务。",
+      "understanding": "当业务动作跨越多个 Repository 时，需要应用层承接流程，而不是让 Widget 或 Provider 变胖。",
+      "reference": [
+        "https://docs.flutter.dev/app-architecture",
+        "https://riverpod.dev/",
+        "https://dart.dev/docs"
+      ],
+      "stackFocus": [
+        "Architecture",
+        "Riverpod Generator"
+      ],
+      "codeSlug": "application_usecase_orchestration"
+    },
+    {
+      "day": 43,
+      "node": "节点 5",
+      "date": "2026-06-27",
+      "difficulty": "架构级",
+      "topic": "单元测试与 Provider 测试",
+      "focus": "掌握 Dart test、fake repository、ProviderContainer、override 依赖、状态断言。",
+      "practice": "为状态机、错误映射、远程配置筛选、部署版本矩阵编写单元测试。",
+      "understanding": "可测试性不是测试文件数量，而是依赖边界是否允许替换和观察。",
+      "reference": [
+        "https://docs.flutter.dev/testing",
+        "https://docs.flutter.dev/testing/unit-tests",
+        "https://riverpod.dev/docs/how_to/testing"
+      ],
+      "stackFocus": [
+        "Testing",
+        "Riverpod Generator"
+      ],
+      "codeSlug": "unit_provider_testing"
+    },
+    {
+      "day": 44,
+      "node": "节点 5",
+      "date": "2026-06-28",
+      "difficulty": "架构级",
+      "topic": "Widget 测试与交互验收",
+      "focus": "掌握 testWidgets、pump、finder、输入、点击、异步等待；验证核心 UI 行为。",
+      "practice": "为 API 请求编辑器、登录页、部署详情页、Sandbox 详情页添加 Widget 测试。",
+      "understanding": "Widget 测试关注用户可见行为，不应该被内部实现细节绑死。",
+      "reference": [
+        "https://docs.flutter.dev/testing/widget-tests",
+        "https://api.flutter.dev/flutter/flutter_test/flutter_test-library.html",
+        "https://riverpod.dev/"
+      ],
+      "stackFocus": [
+        "Testing",
+        "Flutter"
+      ],
+      "codeSlug": "widget_interaction_testing"
+    },
+    {
+      "day": 45,
+      "node": "节点 5",
+      "date": "2026-06-29",
+      "difficulty": "架构级",
+      "topic": "集成测试、后端边界与契约验证",
+      "focus": "理解 integration_test、fake server、Supabase 环境隔离、网络契约测试、密钥安全。",
+      "practice": "为 FlutterOps Studio 设计本地 fake backend 与 Supabase staging 配置，验证登录、读取配置、部署状态流。",
+      "understanding": "集成测试的目标是验证系统协作，不是重复单元测试。",
+      "reference": [
+        "https://docs.flutter.dev/testing/integration-tests",
+        "https://pub.dev/packages/integration_test",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter"
+      ],
+      "stackFocus": [
+        "Testing",
+        "Supabase"
+      ],
+      "codeSlug": "integration_contract_testing"
+    },
+    {
+      "day": 46,
+      "node": "节点 5",
+      "date": "2026-06-30",
+      "difficulty": "架构级",
+      "topic": "性能分析与渲染优化",
+      "focus": "使用 Flutter DevTools、Widget rebuild 观察、Performance view、内存视图；优化列表、const、selector、缓存与图片资源。",
+      "practice": "优化 Dashboard 和 Deployments 页面：减少无效 rebuild，拆分高频状态区域，处理长列表性能。",
+      "understanding": "性能优化要基于证据；先定位瓶颈，再改结构。",
+      "reference": [
+        "https://docs.flutter.dev/perf",
+        "https://docs.flutter.dev/tools/devtools/performance",
+        "https://docs.flutter.dev/perf/best-practices"
+      ],
+      "stackFocus": [
+        "Flutter",
+        "DevTools"
+      ],
+      "codeSlug": "performance_render_optimization"
+    },
+    {
+      "day": 47,
+      "node": "节点 5",
+      "date": "2026-07-01",
+      "difficulty": "架构级",
+      "topic": "可观测性、日志与错误上报策略",
+      "focus": "设计结构化日志、用户动作事件、错误上下文、调试面板；区分开发日志与生产观测。",
+      "practice": "完善 FlutterOps Studio Event Log：记录请求、路由、鉴权、Realtime、Storage、Patch 流程事件。",
+      "understanding": "生产级应用必须能回答发生了什么、谁触发的、影响了什么。",
+      "reference": [
+        "https://docs.flutter.dev/testing/errors",
+        "https://api.dart.dev/stable/dart-developer/dart-developer-library.html",
+        "https://docs.flutter.dev/tools/devtools/logging"
+      ],
+      "stackFocus": [
+        "Architecture",
+        "Flutter"
+      ],
+      "codeSlug": "observability_logging_errors"
+    },
+    {
+      "day": 48,
+      "node": "节点 5",
+      "date": "2026-07-02",
+      "difficulty": "架构级",
+      "topic": "CI、代码质量与工程守门",
+      "focus": "配置 format、analyze、test、build_runner 校验、依赖审查；理解 GitHub Actions 流水线。",
+      "practice": "为仓库设计 CI：检查 flutter analyze、测试、代码生成一致性、课程 Day 文件结构完整性。",
+      "understanding": "工程化不是靠人记流程，而是把质量要求写进自动检查。",
+      "reference": [
+        "https://docs.flutter.dev/testing",
+        "https://docs.github.com/actions",
+        "https://dart.dev/tools/dart-format"
+      ],
+      "stackFocus": [
+        "CI",
+        "Testing"
+      ],
+      "codeSlug": "ci_quality_gates"
+    },
+    {
+      "day": 49,
+      "node": "节点 5",
+      "date": "2026-07-03",
+      "difficulty": "架构级",
+      "topic": "发布配置、环境分层与交付策略",
+      "focus": "掌握 dev/staging/prod 环境、Flutter build、平台差异、Shorebird release/patch、Supabase 配置隔离。",
+      "practice": "制定 FlutterOps Studio 发布手册：环境变量、构建命令、热更新流程、回滚策略、版本记录。",
+      "understanding": "发布是系统能力，包含配置、权限、风险、监控和回滚。",
+      "reference": [
+        "https://docs.flutter.dev/deployment",
+        "https://docs.shorebird.dev/",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter"
+      ],
+      "stackFocus": [
+        "Shorebird",
+        "Supabase",
+        "CI"
+      ],
+      "codeSlug": "release_env_delivery"
+    },
+    {
+      "day": 50,
+      "node": "节点 5",
+      "date": "2026-07-04",
+      "difficulty": "架构级",
+      "topic": "毕业项目验收：FlutterOps Studio v1.0",
+      "focus": "全量复盘 Dart、Flutter、Riverpod、Dio、Retrofit、GoRouter、Supabase、Shorebird、CodeSandbox、测试、性能、CI。",
+      "practice": "交付最终项目：完整开发者工作台、课程文档、代码结构、测试套件、发布说明、架构决策记录。",
+      "understanding": "50 天结束时应具备独立设计、实现、调试、测试和发布中高级 Flutter 应用的能力。",
+      "reference": [
+        "https://docs.flutter.dev/",
+        "https://dart.dev/docs",
+        "https://riverpod.dev/",
+        "https://pub.dev/packages/dio",
+        "https://pub.dev/packages/retrofit",
+        "https://pub.dev/packages/go_router",
+        "https://supabase.com/docs/guides/getting-started/quickstarts/flutter",
+        "https://docs.shorebird.dev/",
+        "https://codesandbox.io/support"
+      ],
+      "stackFocus": [
+        "Dart",
+        "Flutter",
+        "Riverpod Generator",
+        "Dio",
+        "Retrofit",
+        "GoRouter",
+        "Supabase",
+        "Shorebird",
+        "CodeSandbox",
+        "Testing",
+        "CI",
+        "Architecture"
+      ],
+      "codeSlug": "final_flutterops_v1"
+    }
+  ]
+}

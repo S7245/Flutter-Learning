@@ -1,0 +1,11 @@
+.DS_Store
+**/.DS_Store
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+coverage/
+.env
+.env.local
